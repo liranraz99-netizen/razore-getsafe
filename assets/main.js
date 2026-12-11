@@ -8,9 +8,9 @@
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){n.classList.remove('open');t.setAttribute('aria-expanded','false');t.focus();}});}
   // cookie notice: no trackers, nothing stored
   var c=document.querySelector('.cookie');
-  if(c){var ok=false;try{ok=sessionStorage.getItem('gs_ack')==='1';}catch(e){}
+  if(c){var ok=false;ok=!!window.GS_ACK;
     if(!ok){c.classList.add('show');}
-    var cb=c.querySelector('button');if(cb){cb.addEventListener('click',function(){c.classList.remove('show');try{sessionStorage.setItem('gs_ack','1');}catch(e){}});}}
+    var cb=c.querySelector('button');if(cb){cb.addEventListener('click',function(){c.classList.remove('show');window.GS_ACK=1;});}}
 
   // ---------- services catalogue ----------
   var SV={
@@ -182,10 +182,10 @@
 
   // ---------- tools ----------
   document.querySelectorAll('[data-print]').forEach(function(b){b.addEventListener('click',function(){window.print();});});
-  document.querySelectorAll('[data-clear]').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll(b.getAttribute('data-clear')+' input[type=checkbox]').forEach(function(x){x.checked=false;});try{localStorage.removeItem('gs_cl');}catch(e){}});});
+  document.querySelectorAll('[data-clear]').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll(b.getAttribute('data-clear')+' input[type=checkbox]').forEach(function(x){x.checked=false;});});});
   var cl=document.querySelector('.checklist');
-  if(cl){try{var sv=JSON.parse(localStorage.getItem('gs_cl')||'{}');cl.querySelectorAll('input[type=checkbox]').forEach(function(x){if(sv[x.id]){x.checked=true;}});}catch(e){}
-    cl.addEventListener('change',function(){var o={};cl.querySelectorAll('input:checked').forEach(function(x){o[x.id]=1;});try{localStorage.setItem('gs_cl',JSON.stringify(o));}catch(e){}});
+  if(cl){
+    cl.addEventListener('change',function(){var o={};cl.querySelectorAll('input:checked').forEach(function(x){o[x.id]=1;});window.GS_CL=o;});
     cl.addEventListener('submit',function(e){e.preventDefault();});}
   document.querySelectorAll('[data-filter]').forEach(function(inp){var items=document.querySelectorAll(inp.getAttribute('data-filter'));
     inp.addEventListener('input',function(){var v=norm(inp.value);items.forEach(function(it){it.hidden=v&&norm(it.textContent).indexOf(v)<0;});});});
