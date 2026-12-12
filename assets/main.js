@@ -206,3 +206,6 @@
     if(document.readyState==='complete'){run();}else{window.addEventListener('load',run);}
   }
 })();
+
+/* qa:video facade */
+(function(){document.querySelectorAll('.yt-facade').forEach(function(w){var b=w.querySelector('.yt-play');if(!b)return;b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+w.getAttribute('data-yt')+'?autoplay=1&rel=0';f.title=w.getAttribute('data-title')||'סרטון';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.setAttribute('allowfullscreen','');f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');w.innerHTML='';w.appendChild(f);f.focus();});});})();
